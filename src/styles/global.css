@@ -66,8 +66,6 @@ h3 { font-size: 1.35rem; font-weight: 600; }
 .prose { max-width: 62ch; }
 .prose p, .prose ul { margin: 0 0 0.9rem; }
 .prose li { margin-bottom: 0.3rem; }
-.prose h2 { font-size: 1.15rem; margin: 2rem 0 0.6rem; }
-.prose h2:first-child { margin-top: 0; }
 .more { margin-top: 1.5rem; font-weight: 600; }
 .links { display: flex; gap: 1rem; list-style: none; padding: 0; margin: 0.6rem 0 0; font-size: 0.9rem; }
 .thumb { display: block; width: 100%; max-width: 20rem; height: auto; border: 1px solid var(--rule); border-radius: 12px; margin: 0.75rem 0; }

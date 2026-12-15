@@ -2,7 +2,7 @@
 title: "Stop-quality loop for autonomous vehicles"
 kind: case-study
 summary: A loop that measures where autonomous vehicles really stop, proposes a better stop position and lets an operations manager move the stop from the map.
-order: 3
+order: 2
 stack: ["Kotlin", "AWS Lambda", "DynamoDB", "GraphQL", "React", "TypeScript", "MapLibre GL"]
 ---
 **Context.** Autonomous vehicles do not always stop exactly where a stop is planned. The product needed to find the worst stops, let an operations manager move one, and show whether the move helped.
