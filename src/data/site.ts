@@ -17,7 +17,7 @@ export const socials = [
   { label: 'GitHub', href: 'https://github.com/josewhitetower' },
   {
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/jose-torreblanca-%F0%9F%91%8D%F0%9F%8F%BD-a62783124/'
+    href: 'https://www.linkedin.com/in/jose-torreblanca-a62783124/'
   },
   { label: 'X', href: 'https://x.com/josewhitetower' },
   { label: 'Xing', href: 'https://www.xing.com/profile/Jose_Torreblanca/cv' }
