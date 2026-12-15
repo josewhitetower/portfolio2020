@@ -1,10 +1,10 @@
 export const site = {
   name: 'José Torreblanca',
   title: 'Senior Full-Stack Software Engineer',
-  location: 'Hamburg',
+  location: 'Berlin',
   email: 'josewhitetower@gmail.com',
   description:
-    'Full-stack engineer in Hamburg with ten years of experience building web products end to end with React, TypeScript, Kotlin and GraphQL. Currently at MOIA.'
+    'Full-stack engineer in Berlin with ten years of experience building web products end to end with React, TypeScript, Kotlin and GraphQL. Currently at MOIA.'
 }
 
 export const nav = [
@@ -26,11 +26,11 @@ export const socials = [
 export const skills = [
   {
     group: 'Frontend',
-    items: 'TypeScript, React, Vue and Nuxt, Next.js, accessibility, web maps (MapLibre GL), design systems'
+    items: 'TypeScript, React, Vue and Nuxt, accessibility, web maps (MapLibre GL), design systems'
   },
   {
     group: 'Backend and APIs',
-    items: 'Kotlin (Spring Boot), GraphQL, REST, Node.js, Go (side projects)'
+    items: 'Kotlin on AWS Lambda, GraphQL with federation, REST and OpenAPI, protobuf events, dbt data models, Node.js, Go (side projects)'
   },
   {
     group: 'Cloud and delivery',
@@ -38,11 +38,11 @@ export const skills = [
   },
   {
     group: 'Quality',
-    items: 'Playwright, code review, CI quality gates'
+    items: 'Vitest (unit), Playwright (component and end to end), Biome, code review, CI quality gates'
   },
   {
     group: 'Ways of working',
-    items: 'Cross-functional product teams, mentoring, working directly with operations users'
+    items: 'Cross-functional product teams, mentoring, working directly with operations users, AI coding agents with CI-checked rules'
   },
   {
     group: 'Languages',

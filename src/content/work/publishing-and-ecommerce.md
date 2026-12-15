@@ -3,7 +3,7 @@ title: "Article components for DER SPIEGEL and manager magazin"
 kind: case-study
 summary: Reader-facing components for DER SPIEGEL and manager magazin, built in Vue.js with Tailwind CSS in a cross-functional newsroom team.
 year: "2017 – 2020"
-order: 2
+order: 3
 stack: ["Vue.js", "Tailwind CSS", "ComponentLoader.js"]
 ---
 **Context.** DER SPIEGEL, manager magazin and bento are German news and business titles whose readers use them on phones and desktops.
@@ -14,4 +14,4 @@ stack: ["Vue.js", "Tailwind CSS", "ComponentLoader.js"]
 
 **The hard part.** One component set that had to look right and stay accessible across several brands and article types.
 
-**Outcome.** Editors and mobile and backend colleagues reused the components across the three titles.
+**Outcome.** One set of responsive article components served DER SPIEGEL, manager magazin and bento readers on phones and desktops.
