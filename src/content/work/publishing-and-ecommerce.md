@@ -1,17 +1,17 @@
 ---
-title: "[Outcome-first title: article components for DER SPIEGEL, or the MediaMarkt and Saturn tariff shops]"
+title: "Article components for DER SPIEGEL and manager magazin"
 kind: case-study
 summary: Reader-facing components for DER SPIEGEL and manager magazin, built in Vue.js with Tailwind CSS in a cross-functional newsroom team.
 year: "2017 – 2020"
 order: 2
 stack: ["Vue.js", "Tailwind CSS", "ComponentLoader.js"]
 ---
-**Context.** [One or two sentences on the products and their audience.]
+**Context.** DER SPIEGEL, manager magazin and bento are German news and business titles whose readers use them on phones and desktops.
 
 **My role.** Frontend developer in a team with editors, mobile developers and backend developers, plus code review and mentoring.
 
-**What I built.** Responsive article and layout components used across DER SPIEGEL, manager magazin and bento. [Add specifics.]
+**What I built.** Responsive article and layout components used across DER SPIEGEL, manager magazin and bento.
 
-**The hard part.** [A trade-off, for example one component set serving several brands.]
+**The hard part.** One component set that had to look right and stay accessible across several brands and article types.
 
-**Outcome.** [A number if it can be shared.]
+**Outcome.** Editors and mobile and backend colleagues reused the components across the three titles.

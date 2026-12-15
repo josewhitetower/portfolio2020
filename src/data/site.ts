@@ -26,19 +26,19 @@ export const socials = [
 export const skills = [
   {
     group: 'Frontend',
-    items: 'TypeScript, React, Vue and Nuxt, Next.js, accessibility, web maps ([library]), design systems'
+    items: 'TypeScript, React, Vue and Nuxt, Next.js, accessibility, web maps (MapLibre GL), design systems'
   },
   {
     group: 'Backend and APIs',
-    items: 'Kotlin ([Spring Boot or Ktor]), GraphQL, REST, Node.js, Go (side projects)'
+    items: 'Kotlin (Spring Boot), GraphQL, REST, Node.js, Go (side projects)'
   },
   {
     group: 'Cloud and delivery',
-    items: 'AWS ([services]), Docker, GitHub Actions, GitLab CI, Netlify'
+    items: 'AWS (Lambda, S3, DynamoDB), Docker, GitHub Actions, GitLab CI, Netlify'
   },
   {
     group: 'Quality',
-    items: '[Jest or Vitest], [Playwright], [JUnit or Kotest], code review, CI quality gates'
+    items: 'Playwright, code review, CI quality gates'
   },
   {
     group: 'Ways of working',
@@ -46,6 +46,6 @@ export const skills = [
   },
   {
     group: 'Languages',
-    items: 'Spanish (native), German ([level]), English ([level])'
+    items: 'Spanish (native), German (fluent), English (fluent)'
   }
 ]
