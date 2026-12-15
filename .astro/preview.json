@@ -1,0 +1,14 @@
+{
+	"pid": 76340,
+	"port": 4399,
+	"url": "http://localhost:4399",
+	"urls": {
+		"local": [
+			"http://localhost:4399/"
+		],
+		"network": [],
+		"networkInterfaceNames": []
+	},
+	"background": true,
+	"startedAt": "2026-12-15T13:56:45.953Z"
+}

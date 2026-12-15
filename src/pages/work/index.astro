@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import WorkItem from '../../components/WorkItem.astro';
+
+const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const cases = all.filter((w) => w.data.kind === 'case-study');
+const side = all.filter((w) => w.data.kind === 'side-project');
+---
+
+<Base title="Work" description="Selected case studies and earlier side projects by José Torreblanca.">
+  <div class="page-head">
+    <h1>Work</h1>
+    <p>Case studies first, then earlier side projects.</p>
+  </div>
+  <section class="sec" aria-labelledby="cases-h">
+    <h2 id="cases-h">Selected work</h2>
+    <ul class="list">{cases.map((entry) => <WorkItem entry={entry} />)}</ul>
+  </section>
+  <section class="sec" aria-labelledby="side-h">
+    <h2 id="side-h">Earlier side projects</h2>
+    <ul class="list">{side.map((entry) => <WorkItem entry={entry} />)}</ul>
+  </section>
+</Base>

@@ -1,39 +1,26 @@
 {
-  "name": "porfolio",
-  "version": "1.0.0",
-  "description": "Jose Torreblanca: Frontend Developer",
+  "name": "jose-torreblanca-com",
+  "version": "2.0.0",
+  "description": "José Torreblanca: Senior Full-Stack Software Engineer",
   "author": "Jose Torreblanca",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
-    "dev": "nuxt",
-    "build": "nuxt build",
-    "start": "nuxt start",
-    "generate": "nuxt generate",
-    "lint": "eslint --ext .js,.vue --ignore-path .gitignore ."
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
   },
   "dependencies": {
-    "@fortawesome/fontawesome-svg-core": "^1.2.26",
-    "@fortawesome/free-brands-svg-icons": "^5.12.0",
-    "@fortawesome/free-solid-svg-icons": "^5.12.0",
-    "@fortawesome/vue-fontawesome": "^0.1.9",
-    "@nuxtjs/axios": "^5.3.6",
-    "@nuxtjs/dotenv": "^1.4.0",
-    "@nuxtjs/pwa": "^3.0.0-0",
-    "@nuxtjs/sanity": "^0.4.2",
-    "nuxt": "^2.14.3",
-    "nuxt-fontawesome": "^0.4.0",
-    "sanity-blocks-vue-component": "^0.1.0",
-    "tailwindcss": "^1.7.6"
-  },
-  "devDependencies": {
-    "@nuxtjs/eslint-config": "^1.0.1",
-    "@nuxtjs/eslint-module": "^1.0.0",
-    "babel-eslint": "^10.0.1",
-    "eslint": "^6.1.0",
-    "eslint-config-prettier": "^4.1.0",
-    "eslint-plugin-nuxt": ">=0.4.2",
-    "eslint-plugin-prettier": "^3.0.1",
-    "nuxt-purgecss": "^0.2.1",
-    "prettier": "^1.16.4"
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "astro": "^7.5.1",
+    "typescript": "^6.0.3"
   }
 }

@@ -1,0 +1,71 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import { site, nav, socials } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = site.description } = Astro.props;
+const fullTitle = title
+  ? `${title} · ${site.name}`
+  : `${site.name} · ${site.title} (React, TypeScript, Kotlin)`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og.png', Astro.site);
+const path = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap">
+      <nav class="nav" aria-label="Main">
+        <a class="name" href="/">{site.name}</a>
+        <ul>
+          {nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>
+            </li>
+          ))}
+          <li><a href="/#contact">Get in touch</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <footer class="wrap" id="contact"><div class="footer">
+      <h2>Get in touch</h2>
+      <p>
+        The quickest way is email: <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+      <ul class="social">
+        {socials.map((s) => (
+          <li><a href={s.href} rel="noopener noreferrer" target="_blank">{s.label}</a></li>
+        ))}
+      </ul>
+      <p class="small">© {new Date().getFullYear()} {site.name}. Hamburg, Germany.</p>
+    </div></footer>
+  </body>
+</html>

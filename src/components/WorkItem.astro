@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props { entry: CollectionEntry<'work'> }
+const { entry } = Astro.props;
+const { data } = entry;
+const isCase = data.kind === 'case-study';
+---
+
+<li>
+  <h3>
+    {isCase ? <a href={`/work/${entry.id}/`}>{data.title}</a> : data.title}
+  </h3>
+  {data.year && <p class="meta">{data.year}</p>}
+  <p class="prose">{data.summary}</p>
+  {data.image && (
+    <Image class="thumb" src={data.image} alt={data.imageAlt ?? ''} width={320} loading="lazy" />
+  )}
+  <p class="tags">{data.stack.join(' · ')}</p>
+  {data.links.length > 0 && (
+    <ul class="links">
+      {data.links.map((l) => <li><a href={l.href} rel="noopener noreferrer" target="_blank">{l.label}</a></li>)}
+    </ul>
+  )}
+</li>
