@@ -12,6 +12,6 @@ stack: ["TypeScript", "React", "Kotlin", "GraphQL", "MapLibre GL"]
 
 **What I built.** Screens and services for configuring service areas and operating hours, with map views for drawing and checking them.
 
-**The hard part.** Keeping map-heavy screens fast and understandable with large data sets. I moved the stop map from Leaflet's DOM rendering to MapLibre's WebGL, with both engines behind a feature toggle and a dedicated end-to-end suite, so the switch was gradual and zooming lost its grey artefacts.
+**The hard part.** Keeping map-heavy screens fast and understandable with large data sets. I moved the stop map from Leaflet to MapLibre. Leaflet already drew stops and shapes on canvas, but its base map was raster tiles, and zooming showed grey gaps while they loaded. The base map is now a vector map in a custom style; zooming no longer shows those gaps, as the team reported, though this was not benchmarked. Both engines ran behind a feature toggle, with a MapLibre end-to-end suite beside the Leaflet one, and the stop map now shares one map engine with the road-network map.
 
 **Outcome.** Operations teams configure the service themselves, without developer help for routine changes.
