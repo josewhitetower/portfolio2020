@@ -1,6 +1,6 @@
 export const site = {
   name: 'José Torreblanca',
-  title: 'Senior Full-Stack Software Engineer',
+  title: 'Software Engineer',
   location: 'Berlin',
   email: 'josewhitetower@gmail.com',
   description:
