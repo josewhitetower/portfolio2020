@@ -30,7 +30,7 @@ export const skills = [
   },
   {
     group: 'Backend and APIs',
-    items: 'Kotlin on AWS Lambda, GraphQL with federation, REST and OpenAPI, protobuf events, dbt data models, Node.js, Go (side projects)'
+    items: 'Kotlin on AWS Lambda, GraphQL with federation, REST and OpenAPI, protobuf events, dbt data models and Cube metrics, Node.js, Go (side projects)'
   },
   {
     group: 'Cloud and delivery',
