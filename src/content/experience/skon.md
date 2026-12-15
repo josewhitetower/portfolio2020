@@ -7,4 +7,4 @@ end: Dec 2021
 order: 3
 stack: ["React", "styled-components", "Jest", "GitLab CI"]
 ---
-Extended the mobile-tariff shops for MediaMarkt and Saturn. Shipped to production regularly through GitLab CI, and added ESLint and Jest coverage gates to the pipeline.
+Extended the mobile-tariff shops for MediaMarkt and Saturn. Shipped to production regularly through GitLab CI, and added ESLint and Jest coverage gates to the pipeline, so changes reached production only after passing lint and coverage checks.
