@@ -90,5 +90,5 @@ sw.*
 *.swp
 
 # Local Netlify folder
-.netlify.astro
+.netlify
 .astro/
