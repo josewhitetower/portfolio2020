@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jose-torreblanca.com/sitemap-index.xml
+Sitemap: https://www.jose-torreblanca.com/sitemap-index.xml

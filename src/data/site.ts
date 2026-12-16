@@ -4,7 +4,7 @@ export const site = {
   location: 'Berlin',
   email: 'josewhitetower@gmail.com',
   description:
-    'Full-stack engineer in Berlin with ten years of experience building web products end to end with React, TypeScript, Kotlin and GraphQL. Currently at MOIA.'
+    'Software engineer in Berlin. More than ten years shipping web products for DER SPIEGEL, MediaMarkt and Saturn, and, since 2022, MOIA.'
 }
 
 export const nav = [
