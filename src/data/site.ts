@@ -26,7 +26,7 @@ export const socials = [
 export const skills = [
   {
     group: 'Frontend',
-    items: 'TypeScript, React, Vue and Nuxt, accessibility, web maps (MapLibre GL), design systems'
+    items: 'TypeScript, React, Vue and Nuxt, accessibility, web maps (Leaflet, MapLibre GL), design systems'
   },
   {
     group: 'Backend and APIs',
