@@ -25,7 +25,7 @@ if (side && menu && scrim) {
   });
 }
 
-type Chunk = { path: string; title: string; el: HTMLElement; stems: Set<string> };
+type Chunk = { path: string; title: string; heading: string; el: HTMLElement; stems: Set<string> };
 type Site = { chunks: Chunk[]; docs: Map<string, Document> };
 
 const STOP = new Set(
@@ -48,17 +48,22 @@ const paths = [...new Set(['/', ...[...document.querySelectorAll<HTMLAnchorEleme
 let sitePromise: Promise<Site> | undefined;
 const loadSite = (): Promise<Site> => {
   sitePromise ??= (async () => {
-    const docs = new Map<string, Document>();
-    await Promise.all(
+    const fetched = await Promise.all(
       paths.map(async (path) => {
         try {
           const res = await fetch(path);
-          if (res.ok) docs.set(path, new DOMParser().parseFromString(await res.text(), 'text/html'));
+          return res.ok ? new DOMParser().parseFromString(await res.text(), 'text/html') : undefined;
         } catch {
-          // an unreachable page is simply not searched
+          return undefined;
         }
       })
     );
+    // Insertion follows `paths`, not fetch completion, so ties and chunk credit are stable between loads.
+    const docs = new Map<string, Document>();
+    paths.forEach((path, i) => {
+      const doc = fetched[i];
+      if (doc) docs.set(path, doc);
+    });
     const chunks: Chunk[] = [];
     const seen = new Set<string>();
     for (const [path, doc] of docs) {
@@ -68,7 +73,8 @@ const loadSite = (): Promise<Site> => {
         const alt = [...el.querySelectorAll('img')].map((i) => i.alt).join(' ');
         if (!text || seen.has(text)) continue;
         seen.add(text);
-        chunks.push({ path, title, el, stems: stems(`${title} ${text} ${alt}`) });
+        const heading = el.querySelector('h1, h2, h3')?.textContent?.trim() || title;
+        chunks.push({ path, title, heading, el, stems: stems(`${title} ${el.dataset.chunk} ${text} ${alt}`) });
       }
     }
     return { chunks, docs };
@@ -96,11 +102,14 @@ const addYou = (text: string) =>
 const sanitized = (el: HTMLElement) => {
   const copy = el.cloneNode(true) as HTMLElement;
   copy.removeAttribute('data-chunk');
-  copy.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+  [copy, ...copy.querySelectorAll('*')].forEach((n) => {
+    n.removeAttribute('id');
+    n.removeAttribute('aria-labelledby');
+  });
   copy.querySelectorAll('h1, h2, h3').forEach((h) => {
     const p = document.createElement('p');
     p.className = 'ans-h';
-    p.textContent = h.textContent;
+    p.append(...h.childNodes);
     h.replaceWith(p);
   });
   return copy;
@@ -119,7 +128,20 @@ const addBot = (blocks: HTMLElement[], source?: { path: string; title: string },
       p.textContent = note;
       body.append(p);
     }
-    for (const b of blocks) body.append(b);
+    let list: HTMLUListElement | undefined;
+    for (const b of blocks) {
+      if (b.tagName !== 'LI') {
+        list = undefined;
+        body.append(b);
+        continue;
+      }
+      if (!list) {
+        list = document.createElement('ul');
+        list.className = 'list';
+        body.append(list);
+      }
+      list.append(b);
+    }
     if (source) {
       const p = document.createElement('p');
       p.className = 'src';
@@ -151,6 +173,11 @@ const answer = async (question: string, target?: URL) => {
   const [site] = await Promise.all([loadSite(), typing ? new Promise((r) => setTimeout(r, 650)) : undefined]);
   typing?.remove();
 
+  if (target && !site.docs.has(target.pathname)) {
+    location.assign(target.href);
+    return;
+  }
+
   let blocks: HTMLElement[] = [];
   let source: { path: string; title: string } | undefined;
   let note: string | undefined;
@@ -164,7 +191,7 @@ const answer = async (question: string, target?: URL) => {
       : [...(doc?.querySelectorAll<HTMLElement>('main [data-chunk]') ?? [])];
     blocks = els.slice(0, 3).map(sanitized);
     if (els.length > 3) note = `Here is the start of ${title}. ${els.length - 3} more sections are on the page.`;
-    source = { path: target.pathname + target.hash, title: key === 'contact' ? 'Get in touch' : title };
+    source = { path: target.pathname + target.hash, title: (key && els[0]?.querySelector('h1, h2, h3')?.textContent?.trim()) || title };
   } else {
     const q = stems(question);
     const scored = site.chunks.map((c) => ({ c, s: scoreOf(q, c) })).sort((a, b) => b.s - a.s);
@@ -172,7 +199,7 @@ const answer = async (question: string, target?: URL) => {
     if (best > 0) {
       const hits = scored.filter((x) => x.s >= best / 2 && x.s > 0).slice(0, 2);
       blocks = hits.map((h) => sanitized(h.c.el));
-      source = { path: hits[0].c.path, title: hits[0].c.title };
+      source = { path: hits[0].c.path, title: hits[0].c.heading };
     } else {
       note = 'I can only answer from the pages of this site, and I found nothing on that. Try one of the suggested questions below, or ask about work, experience, skills or contact.';
     }
@@ -188,7 +215,10 @@ if (log && list && form && input) {
     const q = input.value.trim();
     if (!q) return;
     input.value = '';
-    void answer(q);
+    const chip = [...document.querySelectorAll<HTMLAnchorElement>('.chips a[data-ask]')].find(
+      (a) => a.dataset.ask?.trim().toLowerCase() === q.toLowerCase()
+    );
+    void (chip ? answer(q, new URL(chip.href)) : answer(q));
   });
   document.querySelector('.chips')?.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-ask]');

@@ -74,7 +74,7 @@ const chips = [
       <div class="main">
         <header class="top">
           <button type="button" class="menu" data-menu aria-expanded="false" aria-controls="side">Pages</button>
-          <p class="path">{new URL(path, 'https://www.jose-torreblanca.com').host}{path}</p>
+          <p class="path">{new URL(path, Astro.site).host}{path}</p>
           <p class="pill">Answers only from this site</p>
         </header>
         <main id="main">
