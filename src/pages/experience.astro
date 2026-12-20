@@ -6,7 +6,7 @@ import ExperienceItem from '../components/ExperienceItem.astro';
 const jobs = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<Base title="Experience" description="Ten years of full-stack and frontend work: MOIA, Demodern, S-KON, SPIEGEL Tech Lab and d.vinci.">
+<Base title="Experience" description="Ten years of full-stack and frontend work: MOIA, Demodern, S-KON, SPIEGEL Tech Lab and d.vinci." prompt="Where have you worked?">
   <div class="page-head">
     <h1>Experience</h1>
   </div>

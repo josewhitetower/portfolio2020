@@ -8,8 +8,8 @@ const cases = all.filter((w) => w.data.kind === 'case-study');
 const side = all.filter((w) => w.data.kind === 'side-project');
 ---
 
-<Base title="Work" description="Selected case studies and earlier side projects by José Torreblanca.">
-  <div class="page-head">
+<Base title="Work" description="Selected case studies and earlier side projects by José Torreblanca." prompt="Show me your work">
+  <div class="page-head" data-chunk="work-head">
     <h1>Work</h1>
     <p>Case studies first, then earlier side projects.</p>
   </div>

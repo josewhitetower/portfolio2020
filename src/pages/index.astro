@@ -7,7 +7,8 @@ import { site, skills } from '../data/site';
 const cases = (await getCollection('work', (w) => w.data.kind === 'case-study')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<Base>
+<Base prompt="Who is José Torreblanca?">
+  <div data-chunk="intro">
   <p class="kicker">{site.title} · {site.location}</p>
   <h1>I build web products end to end, across frontend, backend and data.</h1>
   <p class="lede">
@@ -18,6 +19,7 @@ const cases = (await getCollection('work', (w) => w.data.kind === 'case-study'))
   <div class="ctas">
     <a class="btn primary" href="/work/">Selected work</a>
     <a class="btn" href={`mailto:${site.email}`}>Email me</a>
+  </div>
   </div>
 
   <section class="sec" aria-labelledby="work-h">
@@ -30,7 +32,7 @@ const cases = (await getCollection('work', (w) => w.data.kind === 'case-study'))
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="skills-h">
+  <section class="sec" id="skills" data-chunk="skills" aria-labelledby="skills-h">
     <h2 id="skills-h">Skills</h2>
     <dl class="cv">
       {skills.map((s) => (

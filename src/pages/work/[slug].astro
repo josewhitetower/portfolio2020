@@ -10,12 +10,12 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
 
-<Base title={entry.data.title} description={entry.data.summary}>
-  <div class="page-head">
+<Base title={entry.data.title} description={entry.data.summary} prompt={`Tell me about ${entry.data.title}`}>
+  <div class="page-head" data-chunk="head">
     <p class="kicker" style="margin-top:0"><a href="/work/">Work</a>{entry.data.year && ` · ${entry.data.year}`}</p>
     <h1>{entry.data.title}</h1>
     <p>{entry.data.summary}</p>
   </div>
-  <div class="prose"><Content /></div>
+  <div class="prose" data-chunk="body"><Content /></div>
   <p class="tags">Stack: {entry.data.stack.join(', ')}</p>
 </Base>

@@ -8,7 +8,7 @@ const { data } = entry;
 const isCase = data.kind === 'case-study';
 ---
 
-<li>
+<li data-chunk={entry.id}>
   <h3>
     {isCase ? <a href={`/work/${entry.id}/`}>{data.title}</a> : data.title}
   </h3>

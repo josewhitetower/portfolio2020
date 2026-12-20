@@ -2,19 +2,29 @@
 import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
+import { getCollection } from 'astro:content';
 import { site, nav, socials } from '../data/site';
 
 interface Props {
   title?: string;
   description?: string;
+  prompt?: string;
 }
-const { title, description = site.description } = Astro.props;
+const { title, description = site.description, prompt = 'Who is José Torreblanca?' } = Astro.props;
 const fullTitle = title
   ? `${title} · ${site.name}`
   : `${site.name} · ${site.title} (React, TypeScript, Kotlin)`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
 const path = Astro.url.pathname;
+const cases = (await getCollection('work', (w) => w.data.kind === 'case-study')).sort((a, b) => a.data.order - b.data.order);
+const chips = [
+  { text: 'Show me your work', href: '/work/' },
+  { text: 'Where have you worked?', href: '/experience/' },
+  { text: 'Who are you?', href: '/about/' },
+  { text: 'What are your skills?', href: '/#skills' },
+  { text: 'How do I contact you?', href: '/#contact' }
+];
 ---
 
 <!doctype html>
@@ -35,36 +45,75 @@ const path = Astro.url.pathname;
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="wrap">
-      <nav class="nav" aria-label="Main">
-        <a class="name" href="/">{site.name}</a>
-        <ul>
-          {nav.map((item) => (
-            <li>
-              <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>
-            </li>
-          ))}
-          <li><a href="/#contact">Get in touch</a></li>
-        </ul>
-      </nav>
-    </header>
-    <main id="main" class="wrap">
-      <slot />
-    </main>
-    <footer class="wrap" id="contact"><div class="footer">
-      <h2>Get in touch</h2>
-      <p>
-        The quickest way is email: <a href={`mailto:${site.email}`}>{site.email}</a>
-      </p>
-      <ul class="social">
-        {socials.map((s) => (
-          <li><a href={s.href} rel="noopener noreferrer" target="_blank">{s.label}</a></li>
-        ))}
-      </ul>
-      <p class="small">© {new Date().getFullYear()} {site.name}. Berlin, Germany.</p>
-    </div></footer>
+    <div class="shell">
+      <aside class="side" id="side" aria-label="Pages">
+        <a class="brand" href="/" aria-current={path === '/' ? 'page' : undefined}><span class="av" aria-hidden="true">JT</span>{site.name}</a>
+        <nav class="pages" aria-label="Main" data-pages>
+          <ul>
+            {nav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>
+                {item.href === '/work/' && (
+                  <ul class="sub">
+                    {cases.map((c) => (
+                      <li><a href={`/work/${c.id}/`} aria-current={path === `/work/${c.id}/` ? 'page' : undefined}>{c.data.title}</a></li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+            <li><a href="/#contact">Get in touch</a></li>
+          </ul>
+        </nav>
+      </aside>
+      <div class="scrim" data-scrim hidden></div>
+      <div class="main">
+        <header class="top">
+          <button type="button" class="menu" data-menu aria-expanded="false" aria-controls="side">Pages</button>
+          <p class="path">{new URL(path, 'https://www.jose-torreblanca.com').host}{path}</p>
+          <p class="pill">Answers only from this site</p>
+        </header>
+        <main id="main">
+          <div class="col" role="log" aria-label="Conversation" data-log>
+            <ol class="msgs">
+              <li class="msg you"><p>{prompt}</p></li>
+              <li class="msg bot">
+                <span class="av" aria-hidden="true">JT</span>
+                <div class="body"><slot /></div>
+              </li>
+            </ol>
+          </div>
+        </main>
+        <footer class="col" id="contact"><div class="footer" data-chunk="contact">
+          <h2>Get in touch</h2>
+          <p>
+            The quickest way is email: <a href={`mailto:${site.email}`}>{site.email}</a>
+          </p>
+          <ul class="social">
+            {socials.map((s) => (
+              <li><a href={s.href} rel="noopener noreferrer" target="_blank">{s.label}</a></li>
+            ))}
+          </ul>
+          <p class="small">© {new Date().getFullYear()} {site.name}. Berlin, Germany.</p>
+        </div></footer>
+        <section class="dock" aria-label="Ask about this site">
+          <div class="col">
+            <ul class="chips" aria-label="Suggested questions">
+              {chips.map((c) => <li><a class="chip" href={c.href} data-ask={c.text}>{c.text}</a></li>)}
+            </ul>
+            <form class="ask" data-form hidden>
+              <label class="vh" for="q">Ask a question about this site</label>
+              <input id="q" name="q" type="text" autocomplete="off" placeholder="Ask about this site" />
+              <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg></button>
+            </form>
+        </div>
+        </section>
+      </div>
+    </div>
+    <script src="../scripts/chat.ts"></script>
   </body>
 </html>
