@@ -34,6 +34,7 @@ const STOP = new Set(
   )
 );
 const stem = (w: string) => (w.length > 5 ? w.slice(0, 5) : w.replace(/s$/, ''));
+const words = (text: string) => text.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean).join(' ');
 const stems = (text: string) =>
   new Set(
     text
@@ -216,7 +217,7 @@ if (log && list && form && input) {
     if (!q) return;
     input.value = '';
     const chip = [...document.querySelectorAll<HTMLAnchorElement>('.chips a[data-ask]')].find(
-      (a) => a.dataset.ask?.trim().toLowerCase() === q.toLowerCase()
+      (a) => words(a.dataset.ask ?? '') === words(q)
     );
     void (chip ? answer(q, new URL(chip.href)) : answer(q));
   });
